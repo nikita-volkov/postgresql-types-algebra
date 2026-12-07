@@ -1,3 +1,9 @@
+# v0.3
+
+## Non-breaking
+
+- Added `rangeElementSuccessor` to `IsRangeElement`. It identifies the discrete range subtypes, which PostgreSQL normalizes to the `[lower,upper)` form, and provides the successor function used for that normalization. The default of `Nothing` identifies a continuous subtype, so existing instances require no changes.
+
 # v0.2.0
 
 ## Breaking
