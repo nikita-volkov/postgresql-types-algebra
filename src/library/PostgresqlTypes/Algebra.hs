@@ -86,6 +86,18 @@ class (IsPrimitive a, Ord a) => IsRangeElement a where
   -- | Statically known OID for the range array-type.
   rangeArrayOid :: Tagged a (Maybe Word32)
 
+  -- | Successor of an element of a discrete subtype.
+  --
+  -- PostgreSQL normalizes ranges of discrete subtypes (e.g., @int4range@, @daterange@) to the
+  -- @[lower,upper)@ form by replacing an exclusive bound with the inclusive one at its successor.
+  -- Continuous subtypes (e.g., @numrange@, @tsrange@) are not normalized and thus have no answer here,
+  -- which is what the default of 'Nothing' signals.
+  --
+  -- The inner 'Maybe' is 'Nothing' when the element has no successor,
+  -- in which case the canonical bound becomes unbounded.
+  rangeElementSuccessor :: Maybe (a -> Maybe a)
+  rangeElementSuccessor = Nothing
+
 -- | Evidence that a type can be used as an element of a PostgreSQL multirange type.
 class (IsRangeElement a) => IsMultirangeElement a where
   -- | PostgreSQL multirange type name.
